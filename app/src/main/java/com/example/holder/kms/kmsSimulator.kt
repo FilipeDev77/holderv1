@@ -5,6 +5,9 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import java.util.UUID
 
+
+
+
 data class KeyIdInfo(val keyId: String)
 
 class KmsSimulator {
@@ -21,7 +24,7 @@ class KmsSimulator {
         return KeyIdInfo(keyId)
     }
 
-    // Holder envoie (keyId + DEK) -> KMS wrap
+    // Holder envoie (keyId + DEK) → KMS wrap
     fun wrapKey(keyId: String, dek: SecretKey): ByteArray {
         val kek = keyStore[keyId] ?: throw IllegalArgumentException("Invalid keyId")
         val cipher = Cipher.getInstance("AESWrap")
@@ -29,7 +32,7 @@ class KmsSimulator {
         return cipher.wrap(dek)
     }
 
-    // Plus tard : Holder envoie (keyId + wrappedKey) -> KMS unwrap
+    // Plus tard : Holder envoie (keyId + wrappedKey) → KMS unwrap
     fun unwrapKey(keyId: String, wrapped: ByteArray): SecretKey {
         val kek = keyStore[keyId] ?: throw IllegalArgumentException("Invalid keyId")
         val cipher = Cipher.getInstance("AESWrap")
